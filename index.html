@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>📅 Calendário de Contas 2026</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Botão de relatórios -->
+    <button class="btn-relatorios" id="btnRelatorios">
+        📊 Ver Relatórios
+    </button>
+
+    <div class="container">
+        <h1>📅 Calendário de Contas 2026</h1>
+        <div class="subtitulo">Clique em um mês para ver as contas</div>
+
+        <!-- Grade de meses -->
+        <div id="mesesGrid" class="meses-grid"></div>
+
+        <!-- Área de detalhes do mês selecionado -->
+        <div id="detalhesArea" class="detalhes-mes" style="display: none;"></div>
+
+        <div class="legenda">
+            <span>🟡 <strong>Em aberto</strong> (dentro do prazo)</span>
+            <span>🔴 <strong>Em atraso</strong> (vencido)</span>
+            <span>🟢 <strong>Paga</strong></span>
+        </div>
+        <footer>Clique em "Pagar" para marcar uma conta como quitada</footer>
+    </div>
+
+    <!-- Modal de pagamento -->
+    <div id="modalPagamento" class="modal-pagamento">
+        <div class="modal-pagamento-conteudo">
+            <div class="modal-pagamento-header">
+                <span class="modal-pagamento-titulo" id="modalPagamentoTitulo">💰 Pagar Conta</span>
+            </div>
+            <input type="number" id="valorPago" class="modal-pagamento-input" placeholder="Digite o valor pago (R$)" step="0.01">
+            <div class="modal-pagamento-botoes">
+                <button class="btn-cancelar" id="cancelarPagamento">Cancelar</button>
+                <button class="btn-confirmar" id="confirmarPagamento">Confirmar Pagamento</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de relatórios -->
+    <div id="modalRelatorios" class="modal">
+        <div class="modal-conteudo">
+            <div class="modal-header">
+                <span class="modal-titulo">📋 Relatórios Mensais</span>
+                <button class="fechar-modal" id="fecharModal">&times;</button>
+            </div>
+            <div id="conteudoRelatorios"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
