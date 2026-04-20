@@ -1,0 +1,427 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background: #f5f7fa;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Botão de relatórios */
+.btn-relatorios {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    background: #1e4668;
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    z-index: 1000;
+    transition: 0.2s;
+}
+
+.btn-relatorios:hover {
+    background: #2c7da0;
+    transform: scale(1.02);
+}
+
+.btn-relatorios:active {
+    transform: scale(0.98);
+}
+
+/* Cabeçalho */
+h1 {
+    font-size: 1.8rem;
+    color: #1e4668;
+    text-align: center;
+    margin-bottom: 8px;
+}
+
+.subtitulo {
+    text-align: center;
+    color: #666;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+
+/* Grade de meses */
+.meses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.mes-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border: 2px solid transparent;
+}
+
+.mes-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+.mes-card.selecionado {
+    border-color: #2c7da0;
+    background: #e8f4f8;
+}
+
+.mes-nome {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1e4668;
+}
+
+.mes-resumo {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 8px;
+}
+
+/* Área de detalhes do mês */
+.detalhes-mes {
+    background: white;
+    border-radius: 24px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    margin-top: 20px;
+}
+
+.detalhes-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.detalhes-titulo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #1e4668;
+}
+
+.btn-fechar {
+    background: #e2e8f0;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+/* Lista de contas */
+.contas-lista {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.conta-item {
+    background: #f8fafc;
+    border-radius: 16px;
+    padding: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-left: 6px solid;
+    transition: 0.1s;
+}
+
+.status-emaberta {
+    border-left-color: #f4a261;
+    background: #fffaf5;
+}
+.status-paga {
+    border-left-color: #2a9d8f;
+    background: #f0faf8;
+    opacity: 0.85;
+}
+.status-atraso {
+    border-left-color: #e63946;
+    background: #fff5f5;
+}
+
+.conta-info {
+    flex: 2;
+}
+
+.conta-nome {
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.conta-detalhes {
+    display: flex;
+    gap: 16px;
+    font-size: 0.85rem;
+    color: #555;
+    flex-wrap: wrap;
+}
+
+.conta-valor {
+    font-weight: bold;
+    color: #2d6a4f;
+    font-size: 1.1rem;
+}
+
+.conta-data {
+    color: #666;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.badge-aberta { background: #fff3bf; color: #856404; }
+.badge-paga { background: #d4edda; color: #155724; }
+.badge-atraso { background: #f8d7da; color: #721c24; }
+
+.conta-acao {
+    flex-shrink: 0;
+}
+
+.btn-pagar {
+    background: #2c7da0;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: 0.2s;
+}
+
+.btn-pagar:active {
+    transform: scale(0.97);
+}
+
+.btn-pagar:disabled {
+    background: #ccc;
+    cursor: not-allowed;
+}
+
+.total-mes {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #e2e8f0;
+    text-align: right;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+.legenda {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+    padding: 12px;
+    background: #f0f4fa;
+    border-radius: 40px;
+    font-size: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.legenda span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+/* Modal de pagamento */
+.modal-pagamento {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-pagamento-conteudo {
+    background: white;
+    border-radius: 24px;
+    max-width: 400px;
+    width: 90%;
+    padding: 24px;
+}
+
+.modal-pagamento-header {
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.modal-pagamento-titulo {
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #1e4668;
+}
+
+.modal-pagamento-input {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    border: 1px solid #ccc;
+    border-radius: 12px;
+    margin: 16px 0;
+}
+
+.modal-pagamento-botoes {
+    display: flex;
+    gap: 12px;
+    justify-content: flex-end;
+}
+
+.btn-confirmar {
+    background: #2a9d8f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+.btn-cancelar {
+    background: #e2e8f0;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    cursor: pointer;
+}
+
+/* Modal de relatórios */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-conteudo {
+    background: white;
+    border-radius: 24px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80%;
+    overflow-y: auto;
+    padding: 24px;
+    position: relative;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.modal-titulo {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #1e4668;
+}
+
+.fechar-modal {
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #999;
+}
+
+.relatorio-mes {
+    margin-bottom: 24px;
+    padding: 12px;
+    background: #f8fafc;
+    border-radius: 16px;
+}
+
+.relatorio-mes-titulo {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: #1e4668;
+    margin-bottom: 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid #ddd;
+}
+
+.relatorio-item {
+    padding: 8px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.9rem;
+}
+
+.relatorio-item strong {
+    color: #2c7da0;
+}
+
+.sem-pagamentos {
+    color: #999;
+    font-style: italic;
+    padding: 12px;
+    text-align: center;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.7rem;
+    color: #999;
+    margin-top: 24px;
+}
+
+/* Responsividade */
+@media (max-width: 550px) {
+    body { padding: 12px; }
+    .conta-item { flex-direction: column; align-items: flex-start; }
+    .conta-acao { width: 100%; }
+    .btn-pagar { width: 100%; }
+    .btn-relatorios { padding: 8px 14px; font-size: 0.8rem; top: 10px; left: 10px; }
+}
